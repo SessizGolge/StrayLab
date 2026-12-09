@@ -1,62 +1,186 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="images/favicon512.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
-  <link rel="stylesheet" href="css/style.css?v=1.0.7">
-  <link rel="stylesheet" href="css/about.css?v=1.0.7">
-  <link rel="stylesheet" href="css/musicPlayer.css?v=2.0.1">
-
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrayLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#0b0c17;color:#eef;font:17px/1.6 system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1}
+.bg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--x),var(--y)) scale(1.25)}}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;z-index:2}
+header button,.card,dialog,.social a{background:#ffffff0d;border:1px solid #ffffff22;color:inherit;font:inherit;backdrop-filter:blur(10px)}
+header button{border-radius:2rem;padding:.35rem 1.1rem;cursor:pointer}
+main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5rem 1.25rem 2rem}
+h1{font-size:clamp(2.4rem,9vw,5rem);font-weight:250;line-height:1.2}
+main>p{max-width:32rem;opacity:.75;margin:1rem 0 2.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;width:min(52rem,100%)}
+.card{border-radius:1.2rem;padding:1.4rem;transition:transform .35s,background .35s,box-shadow .35s}
+.card small{display:block;opacity:.65}
+.card:hover,.card:focus-visible{transform:translateY(-6px);background:#ffffff1c;box-shadow:0 10px 40px #8a7dff44}
+main>*{animation:in .9s both}
+main>p{animation-delay:.2s}.cards{animation-delay:.4s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+dialog{margin:auto;width:min(28rem,92vw);border-radius:1.4rem;padding:1.6rem;background:#15172acc;text-align:center}
+dialog[open]{animation:in .4s}
+dialog::backdrop{background:#0008}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.2rem 0}
+.social a{border-radius:2rem;padding:.3rem .9rem}
+.social a:hover{background:#ffffff2a}
+dialog button{background:none;border:0;color:inherit;opacity:.7;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* kutusuz */
+html,body{height:100%;overflow:hidden}
+body{min-height:0}
+main{height:100vh;height:100dvh;min-height:0;padding:3.5rem 1.25rem 1rem}
+header button{background:none;border:0;backdrop-filter:none;padding:.3rem 0;opacity:.8}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 2.8rem;width:auto}
+.card,.card:hover,.card:focus-visible{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:.3rem}
+.card{position:relative;font-size:1.15rem;animation:float 6s ease-in-out infinite alternate}
+.card:nth-child(2){animation-delay:-2s;top:1.2rem}
+.card:nth-child(3){animation-delay:-4s}
+.card::after{content:"";display:block;height:1px;margin-top:.35rem;background:linear-gradient(90deg,transparent,#c9c2ff,transparent);transform:scaleX(.25);transition:transform .4s}
+.card:hover::after,.card:focus-visible::after{transform:scaleX(1)}
+.card:hover,.card:focus-visible{transform:none;text-shadow:0 0 18px #b9adff}
+.card small{font-size:.75rem;opacity:.5}
+@keyframes float{to{translate:0 -10px}}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#0b0c17e6;padding:3rem 1.5rem}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}
+dialog h2{font-weight:250;font-size:2rem}
+.social{max-width:26rem;gap:.7rem 1.6rem;margin:2rem 0}
+.social a,.social a:hover{background:none;border:0;border-radius:0;backdrop-filter:none;padding:0;opacity:.7}
+.social a:hover,.social a:focus-visible{opacity:1;text-shadow:0 0 14px #b9adff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* simetrik */
+main{gap:0}
+h1{letter-spacing:.02em}
+main>p{margin:1rem 0 0}
+main>p{order:1}.cards{order:3}h1{order:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(46rem,100%)}
+.card,.card:nth-child(2),.card:nth-child(3){top:0;animation:none;text-align:center;padding:.4rem 1rem}
+.card+.card{border-left:1px solid #ffffff1f}
+.card small{margin-top:.2rem}
+@media (max-width:560px){
+.cards{grid-template-columns:1fr;width:14rem}
+.card+.card{border-left:0;border-top:1px solid #ffffff1f;margin-top:.9rem;padding-top:1.1rem}}
+/* ikon butonlar */
+.pfp{width:7rem;height:7rem;border-radius:50%;object-fit:cover;margin-bottom:1.2rem;border:2px solid #ffffff33;box-shadow:0 0 40px #8a7dff55}
+.social{display:grid;grid-template-columns:repeat(3,3.6rem);gap:.9rem;justify-content:center;max-width:none}
+.social a,.social a:hover{width:3.6rem;height:3.6rem;display:grid;place-items:center;background:#ffffff0f;border:1px solid #ffffff26;border-radius:1rem;padding:0;opacity:1;transition:transform .3s,background .3s,box-shadow .3s}
+.social a:hover,.social a:focus-visible{background:#ffffff22;transform:translateY(-4px);box-shadow:0 8px 24px #8a7dff55;text-shadow:none}
+.social svg{width:1.6rem;height:1.6rem}
+/* dinamik */
+body,button{font-family:'Outfit',system-ui,sans-serif}
+h1{font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h1 .ch{display:inline-block;white-space:pre;background:linear-gradient(100deg,#fff 20%,#b9adff 40%,#7fe3df 60%,#fff 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s cubic-bezier(.2,.9,.3,1.2) both,shine 6s linear infinite;animation-delay:calc(var(--i)*55ms),calc(var(--i)*120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotate(8deg) scale(.6);filter:blur(6px)}}
+@keyframes shine{to{background-position:-300% 0}}
+header strong{font-weight:800;letter-spacing:.08em}
+.bg{transition:transform .6s ease-out}
+.card{font-weight:500;font-size:1.25rem;transition:transform .4s cubic-bezier(.2,.9,.3,1.3),text-shadow .3s}
+.card:hover,.card:focus-visible{transform:translateY(-8px) scale(1.07)}
+.card small{font-weight:300;transition:letter-spacing .4s,opacity .4s}
+.card:hover small{letter-spacing:.12em;opacity:.9}
+.cards .card{animation:in .8s both,breathe 5s ease-in-out infinite}
+.cards .card:nth-child(1){animation-delay:.5s,0s}.cards .card:nth-child(2){animation-delay:.7s,0s}.cards .card:nth-child(3){animation-delay:.9s,0s}
+@keyframes breathe{50%{text-shadow:0 0 22px #9d90ff88}}
+dialog[open]{animation:fade .35s both}
+@keyframes fade{from{opacity:0}}
+dialog[open] .pfp{animation:pop .7s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes pop{from{transform:scale(0) rotate(-120deg)}}
+.pfp{box-shadow:0 0 0 0 #8a7dff88;animation:pulse 3s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px #8a7dff00}100%{box-shadow:0 0 0 0 #8a7dff00}}
+dialog[open] .social a{animation:pop2 .55s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(.25s + var(--k)*60ms)}
+@keyframes pop2{from{opacity:0;transform:translateY(24px) scale(.5)}}
+.social a:hover svg,.social a:focus-visible svg{animation:wob .5s}
+@keyframes wob{30%{transform:rotate(-14deg) scale(1.25)}60%{transform:rotate(10deg) scale(1.15)}}
+header button{transition:letter-spacing .3s,opacity .3s}
+header button:hover{letter-spacing:.15em;opacity:1}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#cfc7ff;pointer-events:none;z-index:5;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch{animation:none!important;opacity:1!important;color:#fff;background:none}}
+/* v2 */
+.card{position:relative;overflow:hidden;isolation:isolate;--fb:#e0583a}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0c17cc,#0b0c17aa),var(--img) center/cover,radial-gradient(circle at 30% 20%,var(--fb),transparent 70%);opacity:.55;transition:opacity .5s,transform .8s}
+.card:hover::before,.card:focus-visible::before{opacity:.9;transform:scale(1.08)}
+.card{padding:1.6rem 1rem!important}
+.card:hover small,.card:focus-visible small{letter-spacing:normal}
+.card small{white-space:nowrap}
+.bg i{will-change:transform}
+@media (prefers-reduced-motion:reduce){.bg i{animation:drift var(--t) ease-in-out infinite alternate!important}}
+/* v3 */
+.cards{gap:1.1rem!important}
+.cards .card{border-radius:1.5rem;border:1px solid #ffffff1c!important;min-height:8.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s,border-color .7s}
+.cards .card+.card{border-left:1px solid #ffffff1c!important;margin-top:0!important;padding-top:1.6rem!important}
+.cards .card::before{border-radius:inherit;animation:imgin 1.4s .6s cubic-bezier(.2,.8,.2,1) both;transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes imgin{from{opacity:0;transform:scale(1.35)}}
+.cards .card:hover,.cards .card:focus-visible{transform:translateY(-8px) scale(1.06);box-shadow:0 14px 44px #00000066,0 0 36px #8a7dff40;border-color:#ffffff55!important}
+.cards .card:hover::before,.cards .card:focus-visible::before{opacity:.85;transform:scale(1.14)}
+@media (max-width:560px){.cards{width:min(18rem,100%)!important}}
+/* logo deseni */
+#pat{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);--lo:.07}
+#pat path{fill:#fff;fill-opacity:var(--lo)}
+main>p{margin:1rem 0 2.6rem!important}
+</style>
+</head>
 <body>
-
-<!-- Background Canvas & Scanlines -->
-<canvas id="bgCanvas"></canvas>
-<div class="scanlines" aria-hidden="true"></div>
-
-<!-- Main App -->
-<div id="app">
-
-  <header class="header">
-    <div class="header-left">
-      <img src="images/favicon64.png" alt="logo" class="hero-icon">
-      <div class="logo">Home</div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h1 class="home-title"></h1>
-    <p class="home-subtitle"></p>
-
-    <p class="site-description">
-      Welcome to my creative space. Here you'll find my latest projects, thoughts, and updates on music, code, and games. 
-      Explore my posts to see what I've been working on, or check out more about me.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="/posts/" class="hero-btn primary">
-        📝 Check Posts
-      </a>
-      <a href="/about/" class="hero-btn">
-        👤 About Me
-      </a>
-    </div>
-
-    <div class="visitor-counter">
-      <span id="visitorCount">Loading...</span> users visited
-    </div>
-  </section>
-
+<div class="bg" aria-hidden="true">
+<i style="--c:#5b4bd866;--t:26s;--x:60vw;--y:45vh;top:-40vmax;left:-30vmax"></i>
+<i style="--c:#1f9e9a55;--t:31s;--x:-55vw;--y:-40vh;bottom:-45vmax;right:-35vmax"></i>
+<i style="--c:#c2508f44;--t:37s;--x:-60vw;--y:50vh;top:-30vmax;right:-40vmax"></i>
 </div>
+<header><strong>StrayLab</strong><button onclick="about.showModal()">about</button></header>
+<main>
+<h1 id="hi">Welcome</h1>
+<p>This is StrayLab, the home of everything I make: music, games and code. Pick a project.</p>
+<div class="cards">
+<a class="card" style="--img:url(img/lopsta.svg)" href="https://lopsta.straylab.site">Lopsta<small>My game</small></a>
+<a class="card" style="--img:url(img/music.jpg);--fb:#2b3fd9" href="https://music.straylab.site">Music<small>Songs by SxlentS</small></a>
+<a class="card" style="--img:url(img/letters.jpg);--fb:#1f9e7a" href="https://christmas.straylab.site">New Year Letters<small>Write to a friend</small></a>
+</div>
+</main>
+<dialog id="about">
+<img class="pfp" src="profile.jpg" alt="Musab" onerror="this.onerror=null;this.src='avatar.jpg'">
+<h2>Musab Yasin Sezer</h2><p>Music • Code • Games</p>
+<div class="social">
+<a href="https://www.youtube.com/@SxlentS" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="https://music.youtube.com/channel/UC4d85qDyBOIS97wQKAnhReA" aria-label="YouTube Music" title="YouTube Music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg></a>
+<a href="https://open.spotify.com/artist/7kBgj3tPl9gMi866CvXTXu" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a href="https://www.instagram.com/sxlent.s/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+<a href="https://www.tiktok.com/@sxlent.s" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+<a href="https://discord.gg/9T2XwTxfHE" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+<a href="https://www.bandlab.com/sxlents" aria-label="BandLab" title="BandLab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19.32 6.076 3.567 6.164A8.835 8.835 0 0 1 24 16.255C24 20.76 20.455 24 15.425 24h-6.85C3.545 24 0 20.76 0 16.255a8.925 8.925 0 0 1 1.102-4.015l3.567-6.164h3.349L3.84 13.342a6.033 6.033 0 0 0-.829 2.869c0 2.869 1.964 4.909 5.651 4.909h6.654c3.709 0 5.662-2.04 5.662-4.909a6.043 6.043 0 0 0-.829-2.869l-4.167-7.266h3.338Zm-8.444 11.509c-1.581 0-2.531-.927-2.531-2.236 0-1.789 1.822-3.349 3.819-3.785L7.473 0h8.182l1.505 2.891h-5.727l3.414 8.345c.295.655.448 1.364.448 2.073 0 2.476-2.455 4.276-4.419 4.276Z"/></svg></a>
+<a href="https://sxlents.itch.io" aria-label="itch.io" title="itch.io"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg></a>
+<a href="https://github.com/SessizGolge" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+</div>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+const h=new Date().getHours();
+const msg=h<5?'Still up?':h<12?'Good morning':h<18?'Good afternoon':h<23?'Good evening':'Good night';
+hi.textContent='';[...msg].forEach((c,i)=>{const e=document.createElement('span');e.className='ch';e.textContent=c;e.style.setProperty('--i',i);hi.append(e)});
+document.querySelectorAll('.social a').forEach((a,i)=>a.style.setProperty('--k',i));
+const bg=document.querySelector('.bg');
+const NS='http://www.w3.org/2000/svg';
+function buildPattern(){
+ const old=document.getElementById('pat');if(old)old.remove();
+ const W=innerWidth+80,H=innerHeight+80,k=Math.max(.75,Math.min(1.1,W/1100)),dx=118*k,dy=143*k;
+ const sv=document.createElementNS(NS,'svg');sv.id='pat';sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('aria-hidden','true');
+ for(let c=-1;c*dx<W+dx;c++)for(let r=-1;r*dy<H+dy;r++){
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${c*dx+W%dx/2} ${r*dy+(c%2)*dy/2})`);
+  const a=document.createElementNS(NS,'g'),p=document.createElementNS(NS,'path');
+  p.setAttribute('d','M-10.5 -55.4L-12.2 -54.4L-16.5 -54.4L-28.5 -50.4L-35.0 -47.1L-47.0 -38.4L-55.0 -30.1L-57.0 -27.1L-57.7 -24.6L-43.0 -9.6L-37.7 -5.6L-26.0 6.4L-20.7 10.4L2.0 33.1L4.0 35.9L3.3 36.4L-2.5 34.6L-23.2 24.6L-24.5 24.6L-32.2 20.6L-33.5 20.6L-52.7 10.9L-53.7 10.9L-54.0 12.1L-45.0 27.1L-34.0 42.1L-27.2 50.1L-13.0 64.4L-7.0 69.1L-2.5 71.4L2.8 71.9L5.8 71.4L11.3 68.1L20.3 59.1L31.3 43.1L39.5 27.6L39.5 26.4L37.3 21.9L24.8 3.1L22.3 -2.1L10.8 -20.9L10.8 -22.6L11.3 -23.1L12.3 -22.9L19.3 -18.4L31.3 -9.4L48.0 5.1L49.5 4.6L53.5 -5.4L53.5 -7.6L54.5 -9.4L54.5 -13.6L55.5 -15.4L55.5 -20.6L54.5 -22.4L54.5 -24.6L51.3 -31.1L41.3 -41.1L32.3 -47.1L20.8 -52.4L18.5 -52.4L12.8 -54.4L9.5 -54.4L7.8 -55.4Z');p.setAttribute('transform','scale('+k+')');
+  a.append(p);g.append(a);sv.append(g)}
+ bg.append(sv)}
+buildPattern();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(buildPattern,250)});
 
-<!-- Scripts -->
-<script src="js/bgEffect.js?v=1.0.0"></script>
-<script src="js/homeScript.js"></script>
-<script src="js/visitorTracker.js"></script>
-<script src="js/musicPlayer.js?v=1.0.1"></script>
 
+document.addEventListener('click',e=>{for(let i=0;i<8;i++){const d=document.createElement('i');d.className='spark';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';const a=Math.random()*6.28,r=30+Math.random()*40;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.append(d);setTimeout(()=>d.remove(),800)}});
+</script>
 </body>
 </html>
